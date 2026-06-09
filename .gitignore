@@ -1,0 +1,5 @@
+# Source resume files (private)
+*.docx
+
+# Claude metadata
+.claude/

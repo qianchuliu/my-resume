@@ -1,0 +1,604 @@
+/* ============================================================
+   JUDY LIU — RESUME
+   Editorial / magazine layout with subtle AI-tech accents
+   ============================================================ */
+
+/* ---- CSS Custom Properties ---- */
+:root {
+  --bg:        #fafaf8;
+  --bg-warm:   #f3f1ed;
+  --text:      #1a1a1a;
+  --text-mid:  #5c5c5c;
+  --text-light:#8a8a8a;
+  --accent:    #1a6b5a;
+  --accent-glow: rgba(26, 107, 90, 0.18);
+  --accent-dim:  rgba(26, 107, 90, 0.08);
+  --rule:      #e0ded8;
+
+  --font-display:  'Cormorant Garamond', Georgia, serif;
+  --font-body:     'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-mono:     'JetBrains Mono', 'SF Mono', monospace;
+
+  --max-width:     1100px;
+  --gutter:        2rem;
+}
+
+/* ---- Reset ---- */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  font-family: var(--font-body);
+  font-weight: 300;
+  font-size: 16px;
+  line-height: 1.7;
+  color: var(--text);
+  background: var(--bg);
+  overflow-x: hidden;
+}
+
+/* ---- Particle Canvas ---- */
+#particles {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0.55;
+}
+
+/* ---- Main Container ---- */
+.container {
+  position: relative;
+  z-index: 1;
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 0 var(--gutter);
+}
+
+/* ============================================================
+   HERO
+   ============================================================ */
+
+.hero {
+  padding: 6rem 0 5rem;
+  max-width: 720px;
+}
+
+.hero-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 400;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-light);
+  margin-bottom: 1.5rem;
+}
+
+.accent-dot {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 8px var(--accent-glow);
+  animation: pulse-dot 2.8s ease-in-out infinite;
+}
+
+@keyframes pulse-dot {
+  0%, 100% { box-shadow: 0 0 6px var(--accent-glow); }
+  50%      { box-shadow: 0 0 18px var(--accent-glow), 0 0 32px var(--accent-dim); }
+}
+
+.hero-name {
+  font-family: var(--font-display);
+  font-size: clamp(3.5rem, 8vw, 6rem);
+  font-weight: 500;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  color: var(--text);
+  margin-bottom: 1.2rem;
+}
+
+/* Typing animation */
+.hero-subtitle {
+  font-family: var(--font-mono);
+  font-size: 0.9rem;
+  font-weight: 300;
+  color: var(--accent);
+  margin-bottom: 2rem;
+  min-height: 1.7em;
+  overflow: visible;
+  line-height: 1.6;
+}
+
+.typing-wrap {
+  display: inline-flex;
+  align-items: baseline;
+}
+
+.typing-cursor {
+  display: inline-block;
+  animation: blink 1s step-end infinite;
+  margin-left: 1px;
+  font-weight: 300;
+}
+
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50%      { opacity: 0; }
+}
+
+.hero-summary {
+  font-size: 1.1rem;
+  line-height: 1.8;
+  color: var(--text-mid);
+  max-width: 620px;
+  margin-bottom: 1.8rem;
+}
+
+.hero-contact {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--text-light);
+  letter-spacing: 0.03em;
+}
+
+.contact-divider {
+  margin: 0 0.5rem;
+  color: var(--rule);
+}
+
+/* ============================================================
+   SECTION SHARED
+   ============================================================ */
+
+.section-label {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 400;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 1.8rem;
+  position: relative;
+  display: inline-block;
+}
+
+.section-label::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -6px;
+  width: 28px;
+  height: 1.5px;
+  background: var(--accent);
+  opacity: 0.5;
+}
+
+/* ============================================================
+   SKILLS
+   ============================================================ */
+
+.skills-section {
+  padding: 3rem 0 4rem;
+  border-top: 1px solid var(--rule);
+}
+
+.skills-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 2.5rem;
+}
+
+.skill-category h3 {
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  font-weight: 500;
+  margin-bottom: 0.9rem;
+  color: var(--text);
+}
+
+.skill-tags {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.skill-tags li {
+  font-size: 0.78rem;
+  padding: 0.35em 0.85em;
+  border-radius: 999px;
+  background: var(--bg-warm);
+  color: var(--text-mid);
+  border: 1px solid transparent;
+  transition: all 0.25s ease;
+  cursor: default;
+}
+
+.skill-tags li:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+  box-shadow: 0 0 14px var(--accent-dim);
+  transform: translateY(-1px);
+}
+
+/* ============================================================
+   EXPERIENCE
+   ============================================================ */
+
+.exp-section {
+  padding: 3rem 0 4rem;
+  border-top: 1px solid var(--rule);
+}
+
+.exp-list {
+  display: flex;
+  flex-direction: column;
+  gap: 2.8rem;
+}
+
+.exp-item {
+  display: grid;
+  grid-template-columns: 260px 1fr;
+  gap: 2rem;
+  align-items: start;
+}
+
+.exp-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+.exp-company {
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  font-weight: 500;
+  line-height: 1.2;
+  color: var(--text);
+  position: relative;
+  cursor: help;
+  display: inline-block;
+}
+
+/* Tooltip */
+.exp-company[data-tooltip]:hover::after {
+  content: attr(data-tooltip);
+  position: absolute;
+  bottom: calc(100% + 8px);
+  left: 0;
+  width: 280px;
+  padding: 0.65em 0.9em;
+  background: var(--text);
+  color: #fff;
+  font-family: var(--font-body);
+  font-size: 0.68rem;
+  font-weight: 300;
+  line-height: 1.55;
+  letter-spacing: 0.01em;
+  border-radius: 6px;
+  white-space: normal;
+  z-index: 10;
+  opacity: 0;
+  animation: tooltip-in 0.22s ease-out forwards;
+  pointer-events: none;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.12);
+}
+
+.exp-company[data-tooltip]:hover::before {
+  content: '';
+  position: absolute;
+  bottom: calc(100% + 2px);
+  left: 16px;
+  width: 0;
+  height: 0;
+  border-left: 6px solid transparent;
+  border-right: 6px solid transparent;
+  border-top: 6px solid var(--text);
+  z-index: 10;
+  opacity: 0;
+  animation: tooltip-in 0.22s ease-out forwards;
+  pointer-events: none;
+}
+
+@keyframes tooltip-in {
+  to { opacity: 1; }
+}
+
+/* Tooltip responsive — shrink on narrow screens */
+@media (max-width: 900px) {
+  .exp-company[data-tooltip]:hover::after {
+    width: 220px;
+    font-size: 0.65rem;
+  }
+}
+
+.exp-role {
+  font-size: 0.85rem;
+  color: var(--accent);
+  font-weight: 400;
+}
+
+/* Visual role progression — two roles side by side */
+.exp-role--progression {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.4em;
+}
+
+.exp-role-from,
+.exp-role-to {
+  color: var(--accent);
+}
+
+.exp-date {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--text-light);
+  letter-spacing: 0.04em;
+  margin-top: 0.3rem;
+}
+
+.exp-details p {
+  font-size: 0.92rem;
+  color: var(--text-mid);
+  line-height: 1.75;
+  margin-bottom: 0.7rem;
+}
+
+.exp-details ul {
+  list-style: none;
+  padding: 0;
+}
+
+.exp-details li {
+  font-size: 0.88rem;
+  color: var(--text-mid);
+  line-height: 1.7;
+  padding-left: 1.2rem;
+  position: relative;
+  margin-bottom: 0.4rem;
+}
+
+.exp-details li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.62em;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--accent);
+  opacity: 0.5;
+}
+
+.exp-details li strong {
+  color: var(--text);
+  font-weight: 500;
+}
+
+/* ============================================================
+   TWO-COLUMN: Education + Certifications
+   ============================================================ */
+
+.two-col {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr;
+  gap: 3rem;
+  padding: 3rem 0 4rem;
+  border-top: 1px solid var(--rule);
+}
+
+.edu-block,
+.cert-block {
+  margin-bottom: 1.8rem;
+}
+
+.edu-block h3,
+.cert-block h3 {
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: 500;
+  line-height: 1.35;
+  color: var(--text);
+}
+
+.edu-block .edu-second {
+  font-size: 1.05rem;
+  margin-top: 0.25rem;
+}
+
+.edu-block .edu-second span {
+  font-style: italic;
+  color: var(--text-mid);
+}
+
+.edu-school {
+  font-size: 0.85rem;
+  color: var(--accent);
+  margin-top: 0.2rem;
+}
+
+.edu-note {
+  font-size: 0.78rem;
+  color: var(--accent);
+  margin-top: 0.35rem;
+  line-height: 1.5;
+  font-style: italic;
+}
+
+.edu-date {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--text-light);
+  letter-spacing: 0.04em;
+  margin-top: 0.2rem;
+}
+
+.cert-body {
+  font-size: 0.85rem;
+  color: var(--text-mid);
+  margin-top: 0.2rem;
+}
+
+/* ============================================================
+   FOOTER
+   ============================================================ */
+
+.footer {
+  padding: 2rem 0 4rem;
+  border-top: 1px solid var(--rule);
+  text-align: center;
+}
+
+.footer-line {
+  display: none;
+}
+
+.footer p {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--text-light);
+  letter-spacing: 0.06em;
+}
+
+/* ============================================================
+   SCROLL REVEAL ANIMATIONS
+   ============================================================ */
+
+.reveal-fade,
+.reveal-slide-up,
+.reveal-section {
+  opacity: 0;
+  transition: opacity 0.8s cubic-bezier(0.22, 0.61, 0.36, 1),
+              transform 0.8s cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+.reveal-fade {
+  transform: none;
+}
+
+.reveal-slide-up {
+  transform: translateY(36px);
+}
+
+.reveal-section {
+  transform: translateY(24px);
+}
+
+.reveal-fade.visible,
+.reveal-slide-up.visible,
+.reveal-section.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Stagger delays */
+.delay-1 { transition-delay: 0.12s; }
+.delay-2 { transition-delay: 0.24s; }
+.delay-3 { transition-delay: 0.36s; }
+.delay-4 { transition-delay: 0.48s; }
+
+/* ============================================================
+   ACCENT GLOW HIGHLIGHTS (on hover for select elements)
+   ============================================================ */
+
+.exp-company:hover {
+  text-shadow: 0 0 1px var(--accent-dim);
+}
+
+/* ============================================================
+   RESPONSIVE
+   ============================================================ */
+
+@media (max-width: 900px) {
+  .hero {
+    padding: 4rem 0 3rem;
+  }
+
+  .skills-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+  }
+
+  .exp-item {
+    grid-template-columns: 1fr;
+    gap: 0.5rem;
+  }
+
+  .exp-meta {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.5rem 1rem;
+  }
+
+  .exp-date {
+    margin-top: 0;
+  }
+
+  .two-col {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+}
+
+@media (max-width: 560px) {
+  :root {
+    --gutter: 1.2rem;
+  }
+
+  .hero-name {
+    font-size: 2.8rem;
+  }
+
+  .hero-summary {
+    font-size: 1rem;
+  }
+
+  .skills-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .exp-company {
+    font-size: 1.15rem;
+  }
+}
+
+/* ============================================================
+   PRINT STYLES
+   ============================================================ */
+
+@media print {
+  #particles { display: none; }
+  body { background: #fff; color: #000; font-size: 11pt; }
+  .hero { padding: 1rem 0; }
+  .typing-cursor { display: none; }
+  .reveal-fade, .reveal-slide-up, .reveal-section {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+  .skill-tags li:hover {
+    border-color: transparent;
+    color: inherit;
+    box-shadow: none;
+    transform: none;
+  }
+}
